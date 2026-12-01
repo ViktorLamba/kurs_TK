@@ -1,0 +1,17 @@
+services:
+  lab:
+    build: .
+    ports:
+      - "${HADAMARD_BIND:-127.0.0.1}:${HADAMARD_PORT:-8000}:8000"
+    volumes:
+      - lab-data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=2).close()"]
+      interval: 15s
+      timeout: 4s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+    stop_grace_period: 25s
+volumes:
+  lab-data:

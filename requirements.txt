@@ -1,0 +1,12 @@
+fastapi>=0.115,<1
+uvicorn>=0.34,<1
+numpy>=2.2,<3
+sqlalchemy>=2,<3
+jinja2>=3.1,<4
+plotly>=6,<7
+reportlab>=4,<5
+matplotlib>=3.10,<4
+markdown>=3.7,<4
+pytest>=8,<10
+httpx>=0.28,<1
+ruff>=0.11,<1

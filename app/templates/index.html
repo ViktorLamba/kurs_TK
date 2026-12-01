@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ pages[page] }} · Hadamard Lab</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script>document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'</script>
+  <script defer src="/assets/plotly.js"></script>
+  <script defer src="/static/lab.js"></script>
+</head>
+<body data-page="{{ page }}">
+  <aside class="sidebar">
+    <a class="brand" href="/"><span class="mark">H</span><span>Hadamard Lab<small>Теория кодирования</small></span></a>
+    <nav aria-label="Инструменты лаборатории">
+    {% for key, title in pages.items() %}
+      <a href="{{ '/' if key == 'dashboard' else '/lab/' + key }}" {% if key == page %}aria-current="page"{% endif %}>{{ title }}</a>
+    {% endfor %}
+    </nav>
+    <a class="api" href="/docs">Swagger API</a>
+  </aside>
+  <main>
+    <header class="top"><span>Исследовательская лаборатория</span><button id="theme" type="button">Сменить тему</button></header>
+    <h1>{{ pages[page] }}</h1>
+    <div id="notice" role="status" aria-live="polite"></div>
+    {% if page == 'theory' %}
+    <article class="panel theory">{{ theory | safe }}</article>
+    {% else %}
+    <div id="controls"></div>
+    <div id="result"></div>
+    {% endif %}
+  </main>
+</body>
+</html>
