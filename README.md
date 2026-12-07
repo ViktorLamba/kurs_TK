@@ -16,10 +16,15 @@ docker compose up -d --build
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-OPENBLAS_NUM_THREADS=1 uvicorn app.main:app
+OPENBLAS_NUM_THREADS=1 uvicorn app.main:appssh -N -L 8000:127.0.0.1:8000 user@your-server
+
 ```
 
 По умолчанию база создаётся в `data/hadamard.sqlite3`. Путь можно задать переменной `HADAMARD_DB`. Приложение использует один процесс Uvicorn. Графики используют локальную копию Plotly.js из Python-пакета, а PDF — DejaVu Sans из Matplotlib при отсутствии системного шрифта.
+
+## Руководство по интерфейсу
+
+[Все кнопки, настройки и теория](docs/user_guide.md)
 
 ## Структура
 
